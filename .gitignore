@@ -1,0 +1,19 @@
+# Binaries
+*.exe
+blog
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Environment
+.env
+
+# Docker volume
+pgdata/
+
+# Go
+vendor/

@@ -1,0 +1,49 @@
+{{define "post.html"}}
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Post.Title}} - Go Blog</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {{template "nav" .}}
+    <main>
+        <article>
+            <h1>{{.Post.Title}}</h1>
+            <p class="meta">{{.Post.Username}} · {{.Post.CreatedAt.Format "2006-01-02 15:04"}}</p>
+            <div>{{.Post.Content}}</div>
+
+            {{if and .User (eq .User.ID .Post.UserID)}}
+            <div class="actions">
+                <a href="/posts/{{.Post.ID}}/edit">编辑</a>
+                <form action="/api/posts/{{.Post.ID}}/delete" method="POST" style="display:inline">
+                    <button type="submit" onclick="return confirm('确认删除？')">删除</button>
+                </form>
+            </div>
+            {{end}}
+        </article>
+
+        <hr>
+        <h3>评论</h3>
+        {{range .Comments}}
+        <div class="comment">
+            <strong>{{.Username}}</strong> <span class="meta">{{.CreatedAt.Format "2006-01-02 15:04"}}</span>
+            <p>{{.Content}}</p>
+        </div>
+        {{else}}
+        <p>暂无评论</p>
+        {{end}}
+
+        {{if .User}}
+        <h3>发表评论</h3>
+        <form action="/api/posts/{{.Post.ID}}/comments" method="POST">
+            <textarea name="content" rows="3" placeholder="说点什么..." required></textarea>
+            <button type="submit">提交评论</button>
+        </form>
+        {{end}}
+    </main>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,23 @@
+{{define "create.html"}}
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>写文章 - Go Blog</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {{template "nav" .}}
+    <main>
+        <h1>写文章</h1>
+        {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+        <form action="/api/posts" method="POST">
+            <input type="text" name="title" placeholder="标题" required>
+            <textarea name="content" rows="10" placeholder="内容" required></textarea>
+            <button type="submit">发布</button>
+        </form>
+    </main>
+</body>
+</html>
+{{end}}

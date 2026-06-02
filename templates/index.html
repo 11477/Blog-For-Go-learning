@@ -1,0 +1,28 @@
+{{define "index.html"}}
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章列表 - Go Blog</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {{template "nav" .}}
+    <main>
+        <h1>文章列表</h1>
+        {{if .User}}
+        <a href="/posts/new">写文章</a>
+        {{end}}
+        {{range .Posts}}
+        <div class="post-item">
+            <h2><a href="/posts/{{.ID}}">{{.Title}}</a></h2>
+            <p class="meta">{{.Username}} · {{.CreatedAt.Format "2006-01-02 15:04"}}</p>
+        </div>
+        {{else}}
+        <p>还没有文章，快来写第一篇吧！</p>
+        {{end}}
+    </main>
+</body>
+</html>
+{{end}}
